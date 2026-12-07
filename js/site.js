@@ -20,7 +20,7 @@
     menu.inert = mobile.matches && !open;
     background.forEach((element) => { element.inert = open || initialInert.get(element); });
     if (!open) disclosures.forEach((details) => { details.open = false; });
-    if (open) menu.querySelector('a')?.focus();
+    if (open) requestAnimationFrame(() => { if (menu.classList.contains('open')) menu.querySelector('a')?.focus(); });
     else if (restore) toggle.focus();
   }
   if (toggle && menu && shade) {
