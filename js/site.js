@@ -5,7 +5,6 @@
   const menu = document.querySelector('.main-nav');
   const shade = document.querySelector('.menu-shade');
   const mobile = window.matchMedia('(max-width: 960px)');
-  const disclosures = [...document.querySelectorAll('.nav-disclosure')];
   const background = [...document.querySelectorAll('body > main, body > aside, body > footer')];
   const initialInert = new Map(background.map((element) => [element, element.inert]));
 
@@ -19,7 +18,6 @@
     document.body.classList.toggle('menu-open', open);
     menu.inert = mobile.matches && !open;
     background.forEach((element) => { element.inert = open || initialInert.get(element); });
-    if (!open) disclosures.forEach((details) => { details.open = false; });
     if (open) requestAnimationFrame(() => { if (menu.classList.contains('open')) menu.querySelector('a')?.focus(); });
     else if (restore) toggle.focus();
   }
@@ -34,7 +32,7 @@
       if (!menu.classList.contains('open')) return;
       if (event.key === 'Escape') { event.preventDefault(); setMenu(false, true); }
       if (event.key === 'Tab') {
-        const focusable = [toggle, ...menu.querySelectorAll('a[href], summary')]
+        const focusable = [toggle, ...menu.querySelectorAll('a[href]')]
           .filter((element) => element.getClientRects().length > 0);
         const first = focusable[0], last = focusable.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -43,20 +41,6 @@
     });
     setMenu(false);
   }
-  document.addEventListener('click', (event) => {
-    disclosures.forEach((details) => { if (!details.contains(event.target)) details.open = false; });
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !mobile.matches) {
-      disclosures.forEach((details) => {
-        if (details.open) {
-          details.open = false;
-          details.querySelector('summary').focus();
-        }
-      });
-    }
-  });
-
   document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
     const controls = [...scope.querySelectorAll('[data-filter]')];
     const items = [...scope.querySelectorAll('[data-category]')];
