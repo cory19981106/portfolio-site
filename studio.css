@@ -382,3 +382,6 @@ a.expertise-row:hover .expertise-arrow { transform: translate(3px,-3px); }
 
 @keyframes menu-enter { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
 .project-tall .animation-project-image img { aspect-ratio: 1.6; object-fit: cover; }
+/* Keep the active contact action legible on its dark background. */
+.main-nav .nav-contact[aria-current="page"] { color: #fff; }
+.main-nav .nav-contact[aria-current="page"]::after { display: none; }
