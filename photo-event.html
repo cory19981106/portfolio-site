@@ -25,41 +25,40 @@
     <meta name="theme-color" content="#111315">
 
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
-    <link rel="stylesheet" href="style.css">
-    <script src="js/site.js" defer></script>
-  </head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261208">
+    <script src="js/site.js?v=20261208" defer></script>
+  <link rel="stylesheet" href="studio.css?v=20261208">
+</head>
 
   <body id="top">
     <a class="skip-link" href="#main">跳至主要內容</a>
-
-    <!-- Site Header -->
-    <header class="site-header">
-      <div class="nav-inner">
-        <a class="brand" href="index.html" aria-label="ZJ影像・回首頁">
-          <img src="images/logo.png" alt="" width="51" height="47">
-          <span class="brand-word">ZJ影像<small>FILM & DESIGN</small></span>
-        </a>
-        <nav aria-label="主要導覽">
-          <button class="menu-toggle" aria-label="開啟選單" aria-controls="main-menu" aria-expanded="false" type="button">
-            <span></span>
-            <span></span>
-          </button>
-          <ul class="main-nav" id="main-menu">
-            <li><a href="index.html">首頁</a></li>
-            <li><a href="photo-flat.html">平面攝影</a></li>
-            <li><a href="photo-event.html" aria-current="page">動態攝影</a></li>
-            <li><a href="photo-short.html">短影音</a></li>
-            <li><a href="design-web.html">網頁設計</a></li>
-            <li><a href="design-graphic.html">平面設計</a></li>
-            <li><a href="marketing.html">廣告行銷</a></li>
-            <li><a href="price.html">價目表</a></li>
-            <li><a href="contact.html" class="nav-contact">聯絡預約</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-
-    <div class="menu-shade" hidden aria-hidden="true"></div>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="ZJ影像・回首頁">
+      <img src="images/logo.png" alt="" width="51" height="47">
+      <span class="brand-word">ZJ影像<small>FILM &amp; DESIGN</small></span>
+    </a>
+    <nav aria-label="主要導覽">
+      <button class="menu-toggle" aria-label="開啟選單" aria-controls="main-menu" aria-expanded="false" type="button"><span></span><span></span></button>
+      <ul class="main-nav" id="main-menu">
+        <li><a href="photo-event.html" aria-current="page">影像作品</a></li>
+        <li><a href="photo-flat.html">平面攝影</a></li>
+        <li><details class="nav-disclosure"><summary>更多服務 <span aria-hidden="true">＋</span></summary><ul class="nav-submenu">
+          <li><a href="photo-short.html">短影音製作</a></li>
+          <li><a href="design-web.html">網頁設計</a></li>
+          <li><a href="design-graphic.html">平面設計</a></li>
+          <li><a href="marketing.html">廣告行銷</a></li>
+          <li><a href="price.html">服務價目</a></li>
+        </ul></details></li>
+        <li><a href="index.html#about">關於 ZJ</a></li>
+        <li><a href="contact.html" class="nav-contact">開始合作 <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<div class="menu-shade" hidden aria-hidden="true"></div>
 
     <!-- Main Content -->
     <main id="main">
@@ -96,7 +95,7 @@
         </div>
 
         <!-- Section: Commercial -->
-        <section class="video-section" data-category="commercial" data-count="8">
+        <section id="commercial" class="video-section" data-category="commercial" data-count="8">
           <h2>品牌廣告・動畫</h2>
           <div class="video-grid">
             <article class="video-card">
@@ -149,7 +148,7 @@
 
             <article class="video-card">
               <div class="video-frame">
-                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/38y9Sofnq2o?rel=0" data-title="博田醫院" aria-label="播放：博田醫院">
+                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/38y9Sofnq2o?rel=0" data-title="高禾醫院" aria-label="播放：高禾醫院">
                   <img src="https://i.ytimg.com/vi/38y9Sofnq2o/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
                   <span class="video-provider">YouTube</span>
                   <span class="play-icon" aria-hidden="true">
@@ -196,7 +195,7 @@
 
             <article class="video-card">
               <div class="video-frame">
-                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/F59WSVVVFjc?rel=0" data-title="高工局紀錄片" aria-label="播放：勁鋒護具廣告">
+                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/F59WSVVVFjc?rel=0" data-title="高工局紀錄片" aria-label="播放：高工局紀錄片">
                   <img src="https://i.ytimg.com/vi/F59WSVVVFjc/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
                   <span class="video-provider">YouTube</span>
                   <span class="play-icon" aria-hidden="true">
@@ -229,7 +228,7 @@
         </section>
 
         <!-- Section: Wedding -->
-        <section class="video-section" data-category="wedding" data-count="9">
+        <section id="wedding" class="video-section" data-category="wedding" data-count="9">
           <h2>婚禮紀錄・SDE</h2>
           <div class="video-grid">
             <article class="video-card">
@@ -379,7 +378,7 @@
         </section>
 
         <!-- Section: Event -->
-        <section class="video-section" data-category="event" data-count="8">
+        <section id="event" class="video-section" data-category="event" data-count="8">
           <h2>政府・廟會・企業活動</h2>
           <div class="video-grid">
             <article class="video-card">
@@ -478,7 +477,7 @@
 
             <article class="video-card">
               <div class="video-frame">
-                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/x91KkefvxRg?rel=0" data-title="Dance成發" aria-label="播放：Dance成發">
+                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/x91KkefvxRg?rel=0" data-title="亞大時尚設計走秀" aria-label="播放：亞大時尚設計走秀">
                   <img src="https://i.ytimg.com/vi/x91KkefvxRg/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
                   <span class="video-provider">YouTube</span>
                   <span class="play-icon" aria-hidden="true">
@@ -494,7 +493,7 @@
 
             <article class="video-card">
               <div class="video-frame">
-                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/oGFoFSScOOY?rel=0" data-title="Dance成發" aria-label="播放：Dance成發">
+                <button class="video-play" type="button" data-embed="https://www.youtube-nocookie.com/embed/oGFoFSScOOY?rel=0" data-title="岡山廟會" aria-label="播放：岡山廟會">
                   <img src="https://i.ytimg.com/vi/oGFoFSScOOY/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360">
                   <span class="video-provider">YouTube</span>
                   <span class="play-icon" aria-hidden="true">
@@ -511,7 +510,7 @@
         </section>
 
         <!-- Section: Music -->
-        <section class="video-section" data-category="music" data-count="3">
+        <section id="music" class="video-section" data-category="music" data-count="3">
           <h2>MV・合作拍攝</h2>
           <div class="video-grid">
             <article class="video-card">
@@ -569,47 +568,18 @@
     </main>
 
     <!-- Contact Band -->
-    <aside class="contact-band">
-      <div class="wrap">
-        <div>
-          <p class="eyebrow">LET’S CREATE SOMETHING</p>
-          <h2>聊聊你想留下的畫面。</h2>
-        </div>
-        <a class="button" href="contact.html">
-          聯絡與預約 <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </aside>
+    <aside class="contact-band"><div class="wrap"><div><p class="eyebrow">YOUR NEXT PROJECT STARTS HERE</p><h2>下一個好作品，<br class="mobile-break">從我們的對話開始。</h2></div><a class="button" href="contact.html">聊聊你的專案 <span aria-hidden="true">↗</span></a></div></aside>
 
     <!-- Site Footer -->
     <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-top">
-          <div class="footer-brand">
-            <a class="brand" href="index.html" aria-label="ZJ影像・回首頁">
-              <img src="images/logo.png" alt="" width="51" height="47">
-              <span class="brand-word">ZJ影像<small>FILM & DESIGN</small></span>
-            </a>
-            <p>影像、攝影與設計。<br>從品牌故事，到值得珍藏的每一刻。</p>
-          </div>
-          <nav class="footer-links" aria-label="頁尾導覽">
-            <a href="photo-flat.html">平面攝影</a>
-            <a href="photo-event.html">動態攝影</a>
-            <a href="photo-short.html">短影音</a>
-            <a href="design-web.html">網頁設計</a>
-            <a href="design-graphic.html">平面設計</a>
-            <a href="marketing.html">廣告行銷</a>
-            <a href="price.html">價目表</a>
-            <a href="contact.html">聯絡預約</a>
-            <a href="CEREMONY.html">婚禮儀式指南</a>
-          </nav>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 ZJ影像. All rights reserved.</span>
-          <span>EST. 2020 · TAIWAN</span>
-          <a href="#top">回到頂端 ↑</a>
-        </div>
-      </div>
-    </footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="index.html" aria-label="ZJ影像・回首頁"><img src="images/logo.png" alt="" width="51" height="47"><span class="brand-word">ZJ影像<small>FILM &amp; DESIGN</small></span></a><p>為品牌創作影像，為故事留下份量。<br>影像製作・商業攝影・視覺整合</p></div>
+      <div class="footer-nav-group"><p class="meta">EXPLORE / 探索</p><nav class="footer-links" aria-label="頁尾作品導覽"><a href="photo-event.html">影像作品</a><a href="photo-flat.html">平面攝影</a><a href="photo-short.html">短影音製作</a><a href="design-web.html">網頁設計</a><a href="design-graphic.html">平面設計</a><a href="marketing.html">廣告行銷</a></nav></div>
+      <div class="footer-nav-group"><p class="meta">CONNECT / 合作</p><nav class="footer-links single" aria-label="頁尾合作導覽"><a href="contact.html">專案洽詢 ↗</a><a href="price.html">服務價目</a><a href="CEREMONY.html">婚禮儀式指南</a></nav></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ZJ影像. All rights reserved.</span><span>TAIWAN · EST. 2020</span><a href="#top">回到頂端 ↑</a></div>
+  </div>
+</footer>
   </body>
 </html>
