@@ -5,8 +5,11 @@
   const menu = document.querySelector('.main-nav');
   const shade = document.querySelector('.menu-shade');
   const mobile = window.matchMedia('(max-width: 960px)');
+  const background = [...document.querySelectorAll('body > main, body > aside, body > footer')];
+  const initialInert = new Map(background.map((element) => [element, element.inert]));
+
   function setMenu(open, restore = false) {
-    if (!toggle || !menu) return;
+    if (!toggle || !menu || !shade) return;
     open = open && mobile.matches;
     menu.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -14,27 +17,30 @@
     shade.hidden = !open;
     document.body.classList.toggle('menu-open', open);
     menu.inert = mobile.matches && !open;
-    if (open) menu.querySelector('a')?.focus();
+    background.forEach((element) => { element.inert = open || initialInert.get(element); });
+    if (open) requestAnimationFrame(() => { if (menu.classList.contains('open')) menu.querySelector('a')?.focus(); });
     else if (restore) toggle.focus();
   }
   if (toggle && menu && shade) {
     toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     shade.addEventListener('click', () => setMenu(false, true));
-    menu.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a') && mobile.matches) setMenu(false);
+    });
     mobile.addEventListener('change', () => setMenu(false));
     document.addEventListener('keydown', (event) => {
       if (!menu.classList.contains('open')) return;
       if (event.key === 'Escape') { event.preventDefault(); setMenu(false, true); }
       if (event.key === 'Tab') {
-        const links = [...menu.querySelectorAll('a[href]')];
-        const first = toggle, last = links.at(-1);
+        const focusable = [toggle, ...menu.querySelectorAll('a[href]')]
+          .filter((element) => element.getClientRects().length > 0);
+        const first = focusable[0], last = focusable.at(-1);
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     });
     setMenu(false);
   }
-
   document.querySelectorAll('[data-filter-scope]').forEach((scope) => {
     const controls = [...scope.querySelectorAll('[data-filter]')];
     const items = [...scope.querySelectorAll('[data-category]')];
@@ -44,9 +50,10 @@
       controls.forEach((button) => button.setAttribute('aria-pressed', String(button === control)));
       let shown = 0;
       items.forEach((item) => {
-        item.hidden = value !== 'all' && item.dataset.category !== value;
+        item.hidden = value !== 'all' && !item.dataset.category.split(/\s+/).includes(value);
         if (!item.hidden) shown += Number(item.dataset.count || 1);
       });
+      scope.querySelector('.project-grid')?.classList.toggle('is-filtered', value !== 'all');
       if (count) count.textContent = `${String(shown).padStart(2, '0')} ${count.dataset.unit}`;
     }));
   });
@@ -90,6 +97,79 @@
       // The original endpoint owns delivery and confirmation; no simulated success.
       const status = form.querySelector('.form-status');
       status.textContent = '預約服務將在新分頁開啟，請查看該頁的送出結果。';
+    });
+  }
+  // Defer third-party players until the visitor chooses to watch a film.
+  const filmDialog = document.querySelector('#film-dialog');
+  if (filmDialog && typeof filmDialog.showModal === 'function') {
+    const player = filmDialog.querySelector('.film-dialog-player');
+    const title = filmDialog.querySelector('#film-dialog-title');
+    const external = filmDialog.querySelector('#film-external');
+    let opener = null;
+    document.querySelectorAll('[data-film]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const url = new URL(link.dataset.film);
+        if (url.origin !== 'https://www.youtube-nocookie.com') return;
+        event.preventDefault();
+        opener = link;
+        title.textContent = link.dataset.filmTitle;
+        external.href = link.href;
+        const iframe = document.createElement('iframe');
+        url.searchParams.set('autoplay', '1');
+        iframe.src = url.href;
+        iframe.title = link.dataset.filmTitle;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        player.replaceChildren(iframe);
+        filmDialog.showModal();
+        document.body.classList.add('modal-open');
+      });
+    });
+    filmDialog.querySelector('[data-film-close]').addEventListener('click', () => filmDialog.close());
+    filmDialog.addEventListener('click', (event) => {
+      const rect = filmDialog.getBoundingClientRect();
+      if (event.target === filmDialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) filmDialog.close();
+    });
+    filmDialog.addEventListener('close', () => {
+      player.replaceChildren();
+      document.body.classList.remove('modal-open');
+      opener?.focus({preventScroll:true});
+    });
+  }
+
+  // Optional entrance motion; all content remains readable without JavaScript.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const reveals = [...document.querySelectorAll('[data-reveal]')];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          entry.target.classList.remove('reveal-pending');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.08, rootMargin: '0px 0px -20px 0px'});
+    reveals.forEach((element) => {
+      // Avoid hiding content already within the first viewport.
+      if (element.getBoundingClientRect().top > window.innerHeight) {
+        element.classList.add('reveal-ready', 'reveal-pending');
+        observer.observe(element);
+      }
+    });
+    document.addEventListener('focusin', (event) => {
+      const element = event.target.closest('[data-reveal]');
+      if (element) {
+        element.classList.remove('reveal-pending');
+        element.classList.add('is-visible');
+      }
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+      observer.disconnect();
+      reveals.forEach((element) => element.classList.remove('reveal-pending'));
     });
   }
 })();

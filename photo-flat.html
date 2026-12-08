@@ -76,13 +76,16 @@
 
   <link
     rel="stylesheet"
-    href="style.css"
+    href="style.css?v=20261208c"
   >
 
   <script
-    src="js/site.js"
+    src="js/site.js?v=20261208c"
     defer>
   </script>
+<link rel="stylesheet" href="studio.css?v=20261208c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 
@@ -101,116 +104,27 @@
   ========================================= -->
 
   <header class="site-header">
-
-    <div class="nav-inner">
-
-      <a
-        class="brand"
-        href="index.html"
-        aria-label="ZJ影像・回首頁"
-      >
-
-        <img
-          src="images/logo.png"
-          alt=""
-          width="51"
-          height="47"
-        >
-
-        <span class="brand-word">
-          ZJ影像
-          <small>FILM & DESIGN</small>
-        </span>
-
-      </a>
-
-
-      <nav aria-label="主要導覽">
-
-        <button
-          class="menu-toggle"
-          aria-label="開啟選單"
-          aria-controls="main-menu"
-          aria-expanded="false"
-          type="button"
-        >
-          <span></span>
-          <span></span>
-        </button>
-
-
-        <ul
-          class="main-nav"
-          id="main-menu"
-        >
-
-          <li>
-            <a href="index.html">
-              首頁
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="photo-flat.html"
-              aria-current="page"
-            >
-              平面攝影
-            </a>
-          </li>
-
-          <li>
-            <a href="photo-event.html">
-              動態攝影
-            </a>
-          </li>
-
-          <li>
-            <a href="photo-short.html">
-              短影音
-            </a>
-          </li>
-
-          <li>
-            <a href="design-web.html">
-              網頁設計
-            </a>
-          </li>
-
-          <li>
-            <a href="design-graphic.html">
-              平面設計
-            </a>
-          </li>
-
-          <li>
-            <a href="marketing.html">
-              廣告行銷
-            </a>
-          </li>
-
-          <li>
-            <a href="price.html">
-              價目表
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="contact.html"
-              class="nav-contact"
-            >
-              聯絡預約
-            </a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-    </div>
-
-  </header>
+  <div class="nav-inner">
+    <a class="brand" href="index.html" aria-label="ZJ影像・回首頁">
+      <img src="images/logo.png" alt="" width="51" height="47">
+      <span class="brand-word">ZJ影像<small>FILM &amp; DESIGN</small></span>
+    </a>
+    <nav aria-label="主要導覽">
+      <button class="menu-toggle" aria-label="開啟選單" aria-controls="main-menu" aria-expanded="false" type="button"><span></span><span></span></button>
+      <ul class="main-nav" id="main-menu">
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="photo-event.html">影像作品</a></li>
+        <li><a href="photo-flat.html" aria-current="page">平面攝影</a></li>
+        <li><a href="photo-short.html">短影音製作</a></li>
+        <li><a href="design-web.html">網頁設計</a></li>
+        <li><a href="marketing.html">廣告行銷</a></li>
+        <li><a href="price.html">服務價目</a></li>
+        <li><a href="index.html#about">關於 ZJ</a></li>
+        <li><a href="contact.html" class="nav-contact">開始合作 <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 
   <div
@@ -327,7 +241,7 @@
             data-filter="all"
             aria-pressed="true"
           >
-            全部相簿
+            全部作品
           </button>
 
 
@@ -389,10 +303,10 @@
         <p
           class="collection-count"
           data-filter-count
-          data-unit="本相簿"
+          data-unit="組作品"
           aria-live="polite"
         >
-          05 本相簿
+          05 組作品
         </p>
 
 
@@ -412,6 +326,373 @@
         <!-- ========================================
              Album 01
              婚禮紀錄
+        ========================================= -->
+
+        <a
+          class="album-card"
+          href="album-budweiser.html"
+          data-category="commercial product"
+          aria-label="開啟百威金尊・餐桌風景相簿，3張照片"
+        >
+
+
+          <div class="album-cover">
+
+            <picture>
+
+              <img
+                src="images/optimized/web_bud3-800.webp"
+
+                srcset="
+                  images/optimized/web_bud3-480.webp 480w,
+                  images/optimized/web_bud3-800.webp 800w
+                "
+
+                sizes="
+                  (max-width: 640px) 100vw,
+                  50vw
+                "
+
+                width="800"
+                height="600"
+
+                alt="百威金尊・餐桌風景"
+
+                loading="lazy"
+                decoding="async"
+              >
+
+            </picture>
+
+
+            <span class="album-number">
+              COLLECTION 01
+            </span>
+
+
+            <span
+              class="album-open"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
+          </div>
+
+
+
+          <div class="album-info">
+
+
+            <div class="meta">
+
+              <span>
+                商業攝影 / BRAND CAMPAIGN
+              </span>
+
+              <span>
+                03 張照片
+              </span>
+
+            </div>
+
+
+            <h2>
+              百威金尊 餐桌風景
+            </h2>
+
+
+            <p>
+              結合料理、光線與餐桌情境，
+              建立具有品牌辨識度的商業視覺。
+            </p>
+
+
+          </div>
+
+        </a>
+
+
+
+
+        <!-- ========================================
+             Album 02
+             活動紀錄
+        ========================================= -->
+
+        <a
+          class="album-card"
+          href="album-contact-lens.html"
+          data-category="product commercial"
+          aria-label="開啟隱眼・產品形象相簿，3張照片"
+        >
+
+
+          <div class="album-cover">
+
+            <picture>
+
+              <img
+                src="images/optimized/web_eyes1-800.webp"
+
+                srcset="
+                  images/optimized/web_eyes1-480.webp 480w,
+                  images/optimized/web_eyes1-800.webp 800w
+                "
+
+                sizes="
+                  (max-width: 640px) 100vw,
+                  50vw
+                "
+
+                width="800"
+                height="600"
+
+                alt="隱眼・產品形象"
+
+                loading="lazy"
+                decoding="async"
+              >
+
+            </picture>
+
+
+            <span class="album-number">
+              COLLECTION 02
+            </span>
+
+
+            <span
+              class="album-open"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
+          </div>
+
+
+
+          <div class="album-info">
+
+
+            <div class="meta">
+
+              <span>
+                商品攝影 / PRODUCT
+              </span>
+
+              <span>
+                03 張照片
+              </span>
+
+            </div>
+
+
+            <h2>
+              隱眼 產品形象
+            </h2>
+
+
+            <p>
+              運用光影、色彩與材質，
+              呈現商品細節與不同視覺表情。
+            </p>
+
+
+          </div>
+
+        </a>
+
+
+
+
+
+        <!-- ========================================
+             Album 03
+             百威金尊
+             商業攝影 + 商品攝影
+        ========================================= -->
+
+        <a
+          class="album-card"
+          href="album-portrait.html"
+          data-category="portrait commercial"
+          aria-label="開啟人物形象・肖像相簿，3張照片"
+        >
+
+
+          <div class="album-cover">
+
+            <picture>
+
+              <img
+                src="images/optimized/web_profile3-800.webp"
+
+                srcset="
+                  images/optimized/web_profile3-480.webp 480w,
+                  images/optimized/web_profile3-800.webp 800w
+                "
+
+                sizes="
+                  (max-width: 640px) 100vw,
+                  50vw
+                "
+
+                width="800"
+                height="600"
+
+                alt="人物形象・肖像"
+
+                loading="lazy"
+                decoding="async"
+              >
+
+            </picture>
+
+
+            <span class="album-number">
+              COLLECTION 03
+            </span>
+
+
+            <span
+              class="album-open"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
+          </div>
+
+
+
+          <div class="album-info">
+
+
+            <div class="meta">
+
+              <span>
+                人物形象 / PORTRAIT
+              </span>
+
+              <span>
+                03 張照片
+              </span>
+
+            </div>
+
+
+            <h2>
+              人物形象 肖像
+            </h2>
+
+
+            <p>
+              從個人形象到品牌人物，
+              留下自然且具有辨識度的人物影像。
+            </p>
+
+
+          </div>
+
+        </a>
+
+
+
+
+
+        <!-- ========================================
+             Album 04
+             隱眼商品攝影
+        ========================================= -->
+
+        <a
+          class="album-card"
+          href="photo-event.html#event"
+          data-category="event"
+          aria-label="觀看活動紀錄・影片精選"
+        >
+
+
+          <div class="album-cover">
+
+            <picture>
+
+              <img
+                src="https://i.ytimg.com/vi/U2cwrM28TfQ/hqdefault.jpg"
+
+
+
+                sizes="
+                  (max-width: 640px) 100vw,
+                  50vw
+                "
+
+                width="800"
+                height="600"
+
+                alt="活動紀錄・影片精選"
+
+                loading="lazy"
+                decoding="async"
+              >
+
+            </picture>
+
+
+            <span class="album-number">
+              COLLECTION 04
+            </span>
+
+
+            <span
+              class="album-open"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+
+          </div>
+
+
+
+          <div class="album-info">
+
+            <div class="meta">
+
+              <span>
+                活動紀錄 / EVENT
+              </span>
+
+              <span>
+                動態影像
+              </span>
+
+            </div>
+
+
+            <h2>
+              活動紀錄 影片精選
+            </h2>
+
+
+            <p>
+              捕捉活動現場的氣氛、
+              人物互動與每個值得留下的重要瞬間。
+            </p>
+
+          </div>
+
+        </a>
+
+
+
+
+
+        <!-- ========================================
+             Album 05
+             人物形象
         ========================================= -->
 
         <a
@@ -454,7 +735,7 @@
 
 
             <span class="album-number">
-              ALBUM 01
+              COLLECTION 05
             </span>
 
 
@@ -485,7 +766,7 @@
 
 
             <h2>
-              婚禮紀錄・精選
+              婚禮紀錄 精選
             </h2>
 
 
@@ -493,376 +774,6 @@
               從準備、相見到擁抱，
               收藏婚禮裡自然發生的每一份情感。
             </p>
-
-          </div>
-
-        </a>
-
-
-
-
-        <!-- ========================================
-             Album 02
-             活動紀錄
-        ========================================= -->
-
-        <a
-          class="album-card"
-          href="album-event.html"
-          data-category="event"
-          aria-label="開啟活動紀錄・現場精選相簿"
-        >
-
-
-          <div class="album-cover">
-
-            <picture>
-
-              <img
-                src="images/optimized/event-800.webp"
-
-                srcset="
-                  images/optimized/event-480.webp 480w,
-                  images/optimized/event-800.webp 800w
-                "
-
-                sizes="
-                  (max-width: 640px) 100vw,
-                  50vw
-                "
-
-                width="800"
-                height="600"
-
-                alt="活動紀錄・現場精選"
-
-                loading="lazy"
-                decoding="async"
-              >
-
-            </picture>
-
-
-            <span class="album-number">
-              ALBUM 02
-            </span>
-
-
-            <span
-              class="album-open"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-          </div>
-
-
-
-          <div class="album-info">
-
-            <div class="meta">
-
-              <span>
-                活動紀錄 / EVENT
-              </span>
-
-              <span>
-                精選作品
-              </span>
-
-            </div>
-
-
-            <h2>
-              活動紀錄・現場精選
-            </h2>
-
-
-            <p>
-              捕捉活動現場的氣氛、
-              人物互動與每個值得留下的重要瞬間。
-            </p>
-
-          </div>
-
-        </a>
-
-
-
-
-
-        <!-- ========================================
-             Album 03
-             百威金尊
-             商業攝影 + 商品攝影
-        ========================================= -->
-
-        <a
-          class="album-card"
-          href="album-budweiser.html"
-          data-category="commercial product"
-          aria-label="開啟百威金尊・餐桌風景相簿，3張照片"
-        >
-
-
-          <div class="album-cover">
-
-            <picture>
-
-              <img
-                src="images/optimized/web_bud3-800.webp"
-
-                srcset="
-                  images/optimized/web_bud3-480.webp 480w,
-                  images/optimized/web_bud3-800.webp 800w
-                "
-
-                sizes="
-                  (max-width: 640px) 100vw,
-                  50vw
-                "
-
-                width="800"
-                height="600"
-
-                alt="百威金尊・餐桌風景"
-
-                loading="lazy"
-                decoding="async"
-              >
-
-            </picture>
-
-
-            <span class="album-number">
-              ALBUM 03
-            </span>
-
-
-            <span
-              class="album-open"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-          </div>
-
-
-
-          <div class="album-info">
-
-
-            <div class="meta">
-
-              <span>
-                商業攝影 / BRAND CAMPAIGN
-              </span>
-
-              <span>
-                03 張照片
-              </span>
-
-            </div>
-
-
-            <h2>
-              百威金尊・餐桌風景
-            </h2>
-
-
-            <p>
-              結合料理、光線與餐桌情境，
-              建立具有品牌辨識度的商業視覺。
-            </p>
-
-
-          </div>
-
-        </a>
-
-
-
-
-
-        <!-- ========================================
-             Album 04
-             隱眼商品攝影
-        ========================================= -->
-
-        <a
-          class="album-card"
-          href="album-contact-lens.html"
-          data-category="product commercial"
-          aria-label="開啟隱眼・產品形象相簿，3張照片"
-        >
-
-
-          <div class="album-cover">
-
-            <picture>
-
-              <img
-                src="images/optimized/web_eyes1-800.webp"
-
-                srcset="
-                  images/optimized/web_eyes1-480.webp 480w,
-                  images/optimized/web_eyes1-800.webp 800w
-                "
-
-                sizes="
-                  (max-width: 640px) 100vw,
-                  50vw
-                "
-
-                width="800"
-                height="600"
-
-                alt="隱眼・產品形象"
-
-                loading="lazy"
-                decoding="async"
-              >
-
-            </picture>
-
-
-            <span class="album-number">
-              ALBUM 04
-            </span>
-
-
-            <span
-              class="album-open"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-          </div>
-
-
-
-          <div class="album-info">
-
-
-            <div class="meta">
-
-              <span>
-                商品攝影 / PRODUCT
-              </span>
-
-              <span>
-                03 張照片
-              </span>
-
-            </div>
-
-
-            <h2>
-              隱眼・產品形象
-            </h2>
-
-
-            <p>
-              運用光影、色彩與材質，
-              呈現商品細節與不同視覺表情。
-            </p>
-
-
-          </div>
-
-        </a>
-
-
-
-
-
-        <!-- ========================================
-             Album 05
-             人物形象
-        ========================================= -->
-
-        <a
-          class="album-card"
-          href="album-portrait.html"
-          data-category="portrait commercial"
-          aria-label="開啟人物形象・肖像相簿，3張照片"
-        >
-
-
-          <div class="album-cover">
-
-            <picture>
-
-              <img
-                src="images/optimized/web_profile3-800.webp"
-
-                srcset="
-                  images/optimized/web_profile3-480.webp 480w,
-                  images/optimized/web_profile3-800.webp 800w
-                "
-
-                sizes="
-                  (max-width: 640px) 100vw,
-                  50vw
-                "
-
-                width="800"
-                height="600"
-
-                alt="人物形象・肖像"
-
-                loading="lazy"
-                decoding="async"
-              >
-
-            </picture>
-
-
-            <span class="album-number">
-              ALBUM 05
-            </span>
-
-
-            <span
-              class="album-open"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-          </div>
-
-
-
-          <div class="album-info">
-
-
-            <div class="meta">
-
-              <span>
-                人物形象 / PORTRAIT
-              </span>
-
-              <span>
-                03 張照片
-              </span>
-
-            </div>
-
-
-            <h2>
-              人物形象・肖像
-            </h2>
-
-
-            <p>
-              從個人形象到品牌人物，
-              留下自然且具有辨識度的人物影像。
-            </p>
-
 
           </div>
 
@@ -886,45 +797,7 @@
        Contact Band
   ========================================= -->
 
-  <aside class="contact-band">
-
-    <div class="wrap">
-
-
-      <div>
-
-        <p class="eyebrow">
-          LET’S CREATE SOMETHING
-        </p>
-
-        <h2>
-          聊聊你想留下的畫面。
-        </h2>
-
-      </div>
-
-
-
-      <a
-        class="button"
-        href="contact.html"
-      >
-
-        聯絡與預約
-
-        <span
-          class="arrow"
-          aria-hidden="true"
-        >
-          ↗
-        </span>
-
-      </a>
-
-
-    </div>
-
-  </aside>
+  <aside class="contact-band"><div class="wrap"><div><p class="eyebrow">YOUR NEXT PROJECT STARTS HERE</p><h2>下一個好作品<br class="mobile-break">從我們的對話開始</h2></div><a class="button" href="contact.html">聊聊你的專案 <span aria-hidden="true">↗</span></a></div></aside>
 
 
 
@@ -934,122 +807,15 @@
   ========================================= -->
 
   <footer class="site-footer">
-
-    <div class="wrap">
-
-
-      <div class="footer-top">
-
-
-        <div class="footer-brand">
-
-
-          <a
-            class="brand"
-            href="index.html"
-            aria-label="ZJ影像・回首頁"
-          >
-
-            <img
-              src="images/logo.png"
-              alt=""
-              width="51"
-              height="47"
-            >
-
-            <span class="brand-word">
-
-              ZJ影像
-
-              <small>
-                FILM & DESIGN
-              </small>
-
-            </span>
-
-          </a>
-
-
-
-          <p>
-            影像、攝影與設計。<br>
-            從品牌故事，到值得珍藏的每一刻。
-          </p>
-
-
-        </div>
-
-
-
-
-        <nav
-          class="footer-links"
-          aria-label="頁尾導覽"
-        >
-
-          <a href="photo-flat.html">
-            平面攝影
-          </a>
-
-          <a href="photo-event.html">
-            動態攝影
-          </a>
-
-          <a href="photo-short.html">
-            短影音
-          </a>
-
-          <a href="design-web.html">
-            網頁設計
-          </a>
-
-          <a href="design-graphic.html">
-            平面設計
-          </a>
-
-          <a href="marketing.html">
-            廣告行銷
-          </a>
-
-          <a href="price.html">
-            價目表
-          </a>
-
-          <a href="contact.html">
-            聯絡預約
-          </a>
-
-          <a href="CEREMONY.html">
-            婚禮儀式指南
-          </a>
-
-        </nav>
-
-
-      </div>
-
-
-
-
-      <div class="footer-bottom">
-
-        <span>
-          © 2026 ZJ影像. All rights reserved.
-        </span>
-
-        <span>
-          EST. 2020 · TAIWAN
-        </span>
-
-        <a href="#top">
-          回到頂端 ↑
-        </a>
-
-      </div>
-
-
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand"><a class="brand" href="index.html" aria-label="ZJ影像・回首頁"><img src="images/logo.png" alt="" width="51" height="47"><span class="brand-word">ZJ影像<small>FILM &amp; DESIGN</small></span></a><p>為品牌創作影像，為故事留下份量。<br>影像製作・商業攝影・視覺整合</p></div>
+      <div class="footer-nav-group"><p class="meta">EXPLORE / 探索</p><nav class="footer-links" aria-label="頁尾作品導覽"><a href="photo-event.html">影像作品</a><a href="photo-flat.html">平面攝影</a><a href="photo-short.html">短影音製作</a><a href="design-web.html">網頁設計</a><a href="marketing.html">廣告行銷</a></nav></div>
+      <div class="footer-nav-group"><p class="meta">CONNECT / 合作</p><nav class="footer-links single" aria-label="頁尾合作導覽"><a href="contact.html">專案洽詢 ↗</a><a href="price.html">服務價目</a><a href="CEREMONY.html">婚禮儀式指南</a></nav></div>
     </div>
-  </footer>
+    <div class="footer-bottom"><span>© 2026 ZJ影像. All rights reserved.</span><span>TAIWAN · EST. 2020</span><a href="#top">回到頂端 ↑</a></div>
+  </div>
+</footer>
 
 </body>
 </html>
